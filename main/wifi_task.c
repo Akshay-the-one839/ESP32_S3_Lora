@@ -15,8 +15,8 @@
 
 static const char *TAG = "WIFI_TASK";
 
-/* DNS SERVER */
-extern void start_dns_server(void);
+/* DNS SERVER */ 
+#include "dns_server.h"
 
 /* AP DETAILS */
 #define AP_SSID "SMART SOS"

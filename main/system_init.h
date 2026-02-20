@@ -3,4 +3,4 @@
 
 void system_init_all(void);
 
-#endif
+#endif // SYSTEM_INIT_H
