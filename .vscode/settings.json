@@ -13,5 +13,6 @@
     "--query-driver=**",
     "--compile-commands-dir=c:\\ESP32-S3 Projects\\Lora_FreeRtos\\build"
   ],
-  "idf.portWin": "COM4"
+  "idf.portWin": "COM1",
+  "idf.flashType": "UART"
 }

@@ -193,9 +193,9 @@ void read_server(const char *slave_id) {
     strncpy(local_slave_id1, g_state.slave_id1, sizeof(local_slave_id1));
     strncpy(local_slave_id2, g_state.slave_id2, sizeof(local_slave_id2));
     strncpy(local_slave_id3, g_state.slave_id3, sizeof(local_slave_id3));
-    ESP_LOGI("SERVER", "Using device_id = [%s]", local_device_id);
-ESP_LOGI("SERVER", "Using token_id  = [%s]", local_token_id);
-ESP_LOGI("SERVER", "Using slave_id  = [%s]", slave_id);
+  //  ESP_LOGI("SERVER", "Using device_id = [%s]", local_device_id);
+//ESP_LOGI("SERVER", "Using token_id  = [%s]", local_token_id);
+//ESP_LOGI("SERVER", "Using slave_id  = [%s]", slave_id);
 
     state_unlock();
     
@@ -222,7 +222,7 @@ ESP_LOGI("SERVER", "Using slave_id  = [%s]", slave_id);
     if (err != ESP_OK) {
         esp_http_client_cleanup(client);
         xSemaphoreGive(g_http_mutex);
-        ESP_LOGE(TAG, "HTTP GET failed");
+       // ESP_LOGE(TAG, "HTTP GET failed");
         return;
     }
     
@@ -231,24 +231,24 @@ ESP_LOGI("SERVER", "Using slave_id  = [%s]", slave_id);
     xSemaphoreGive(g_http_mutex);
     
     if (status != 200) {
-        ESP_LOGE(TAG, "HTTP status: %d", status);
+      //  ESP_LOGE(TAG, "HTTP status: %d", status);
         return;
     }
     
-    ESP_LOGI(TAG, "Server response: %s", http_response_buffer);
+  //  ESP_LOGI(TAG, "Server response: %s", http_response_buffer);
     
     char *start = strstr(http_response_buffer, "#*");
     char *end = strrchr(http_response_buffer, '*');
     
     if (start == NULL || end == NULL || end <= start) {
-        ESP_LOGW(TAG, "No valid command frame");
+      //  ESP_LOGW(TAG, "No valid command frame");
         return;
     }
     
     start += 2;
     int cmd_len = end - start;
     if (cmd_len <= 0 || cmd_len >= 400) {
-        ESP_LOGW(TAG, "Invalid command length");
+      //  ESP_LOGW(TAG, "Invalid command length");
         return;
     }
     
@@ -256,7 +256,7 @@ ESP_LOGI("SERVER", "Using slave_id  = [%s]", slave_id);
     memcpy(server_cmd, start, cmd_len);
     server_cmd[cmd_len] = '\0';
     
-    ESP_LOGI(TAG, "Extracted command: %s", server_cmd);
+ //   ESP_LOGI(TAG, "Extracted command: %s", server_cmd);
     
     char lora_cmd[512];
     strcpy(lora_cmd, "$M*");
@@ -279,7 +279,7 @@ ESP_LOGI("SERVER", "Using slave_id  = [%s]", slave_id);
         g_state.pending_cmd[sizeof(g_state.pending_cmd) - 1] = '\0';
         xSemaphoreGive(g_cmd_mutex);
         
-        ESP_LOGI(TAG, "LoRa command queued: %s", lora_cmd);
+       // ESP_LOGI(TAG, "LoRa command queued: %s", lora_cmd);
     }
 }
 
@@ -337,14 +337,14 @@ if (!internet_ok || !ids_ready) {
         }
         
         if (strlen(local_slave1) > 0) {
-            ESP_LOGI(TAG, "Polling slave 1: %s", local_slave1);
+    //        ESP_LOGI(TAG, "Polling slave 1: %s", local_slave1);
             read_server(local_slave1);
             vTaskDelay(pdMS_TO_TICKS(1500));
 
         }
         
         if (strlen(local_slave2) > 0) {
-            ESP_LOGI(TAG, "Polling slave 2: %s", local_slave2);
+       //     ESP_LOGI(TAG, "Polling slave 2: %s", local_slave2);
             read_server(local_slave2);
             vTaskDelay(pdMS_TO_TICKS(1500));
 

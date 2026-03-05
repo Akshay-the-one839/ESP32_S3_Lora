@@ -94,11 +94,11 @@ void lora_rx_task(void *pvParameters) {
     int buffer_pos = 0;
     bool receiving = false;
     
-    ESP_LOGI(TAG, "LoRa RX task started");
+ //   ESP_LOGI(TAG, "LoRa RX task started");
     
     while (1) {
         if (xSemaphoreTake(g_aux_event_semaphore, portMAX_DELAY) == pdTRUE) {
-            ESP_LOGI(TAG, "AUX interrupt triggered");
+         //   ESP_LOGI(TAG, "AUX interrupt triggered");
             
             vTaskDelay(pdMS_TO_TICKS(50));
             
@@ -135,7 +135,7 @@ void lora_rx_task(void *pvParameters) {
 void lora_tx_task(void *pvParameters) {
     char tx_cmd[512];
     
-    ESP_LOGI(TAG, "LoRa TX task started");
+  //  ESP_LOGI(TAG, "LoRa TX task started");
     
     while (1) {
         tx_cmd[0] = '\0';
@@ -150,7 +150,7 @@ void lora_tx_task(void *pvParameters) {
         }
         
         if (strlen(tx_cmd) > 0) {
-            ESP_LOGI(TAG, "Transmitting: %s", tx_cmd);
+          //  ESP_LOGI(TAG, "Transmitting: %s", tx_cmd);
             
             gpio_isr_handler_remove(AUX_PIN);
             
